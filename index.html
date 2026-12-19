@@ -344,7 +344,32 @@ body:not(.welcome) #how{display:none}
 #more{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;pointer-events:auto}
 
 /* « Ozzy » keeps its name on phones so it is easy to spot. */
-@media(max-width:560px){#callOzzy{height:36px;padding:0 10px 0 8px;gap:4px;font-size:12px}}</style>
+@media(max-width:560px){#callOzzy{height:36px;padding:0 10px 0 8px;gap:4px;font-size:12px}}
+
+/* Mission 3 · the photo album. */
+#shutterBar{position:absolute;bottom:calc(6% + 64px);left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;z-index:3}
+#shutterBar[hidden]{display:none}
+#shutter{height:58px;padding:0 26px;gap:9px}
+#shutter svg,#pose svg{width:24px;height:24px}
+#pose{height:48px;padding:0 16px;gap:7px;color:#fff}
+#albumBook{max-width:min(760px,96vw);width:100%}
+#albumBook .inner{padding:26px}
+#albumIcon{width:38px;height:38px;color:#b8742c}
+#albumScore{font-weight:700;color:#865627;margin:4px 0 14px}
+#albumGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#albumGrid figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+#albumGrid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 3px 12px #0003;background:#eee}
+#albumGrid figcaption{font-size:12px;font-weight:700;line-height:1.25}
+#albumGrid button{height:34px;font-size:12px;padding:0 10px}
+.albumHelp{font-size:13px;color:#505955;margin-top:12px}
+@media(max-width:560px){
+ #albumGrid{grid-template-columns:repeat(2,1fr);gap:9px}
+ #albumBook .inner{padding:18px}
+ #shutter{height:52px;padding:0 20px}
+ #shutterBar{bottom:calc(6% + 118px)}
+}
+.shooting #notice{top:calc(var(--edge) + 104px);bottom:auto}
+@media(max-width:720px){#shutterBar{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 214px)}}</style>
 </head>
 <body class="welcome loading">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -399,6 +424,7 @@ body:not(.welcome) #how{display:none}
   </div>
   <div id="more">
     <button class="textAction" id="second"><svg><use href="#rosette"/></svg>Mission 2 · Ambassadog</button>
+    <button class="textAction" id="third"><svg><use href="#camera"/></svg>Mission 3 · L’album photo</button>
     <button class="textAction" id="free"><svg><use href="#medal"/></svg>Chasse aux médailles</button>
   </div>
   <div id="loading" role="status"><div><i></i></div><span>En chemin pour Metz…</span></div>
@@ -420,12 +446,26 @@ body:not(.welcome) #how{display:none}
 <div id="objective" class="glass" hidden></div>
 <div id="hic" hidden></div>
 <div id="reply" hidden role="status"></div>
+<div id="shutterBar" hidden><button id="pose" class="glass" title="S’asseoir pour la pose (E)"><svg><use href="#paw"/></svg><span>S’asseoir</span></button><button id="shutter" class="primary" title="Prendre la photo (Entrée)"><svg><use href="#camera"/></svg><span>Clic !</span></button></div>
 <button id="bark" class="primary" hidden><i id="power"></i><kbd>E</kbd><span>Aboyer</span></button>
 <div id="journey" role="status"><svg><use href="#paw"/></svg><span>Vers la cathédrale…</span></div>
 <div class="playOnly" id="pad"><div id="stick"></div></div>
 <button id="hop" class="round glass playOnly" aria-label="Sauter"><svg><use href="#jump"/></svg></button>
 <div id="notice" role="status" hidden></div>
 <div id="flash"></div>
+<dialog id="albumBook" aria-labelledby="albumTitle">
+  <div class="inner">
+    <svg id="albumIcon"><use href="#camera"/></svg>
+    <h2 id="albumTitle">L’album de l’Ambassadog</h2>
+    <p id="albumScore"></p>
+    <div id="albumGrid"></div>
+    <p class="albumHelp">Touche « Enregistrer » pour garder une photo ou la partager sur Instagram.</p>
+    <div class="menuButtons">
+      <button class="primary" id="albumExplore">Explorer Metz</button>
+      <button class="secondary" id="albumAgain">Refaire l’album</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="menu">
   <div class="inner">
     <button id="close" class="round" aria-label="Fermer">×</button>
@@ -465,6 +505,6 @@ body:not(.welcome) #how{display:none}
   </div>
 </dialog>
 
-<script src="jeu.js?v=e945b65962"></script>
+<script src="jeu.js?v=457bc347a0"></script>
 </body>
 </html>
