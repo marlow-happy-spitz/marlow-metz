@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#172324">
+<title>Marlow à Metz · Une balade à quatre pattes</title>
+<link rel="license" href="/licences.txt">
+<meta name="description" content="Explore la place d’Armes et la cathédrale de Metz avec Marlow, un petit spitz qui va devoir guérir le hoquet du Graoully.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffcb78'/%3E%3Cpath fill='%23212b27' d='M9 22 Q16 8 23 22 Q25 28 16 25 Q7 28 9 22 M5 14 a2.5 3.2 0 1 0 5 0 a2.5 3.2 0 1 0-5 0 M10 9 a2.5 3.2 0 1 0 5 0 a2.5 3.2 0 1 0-5 0 M17 9 a2.5 3.2 0 1 0 5 0 a2.5 3.2 0 1 0-5 0 M22 14 a2.5 3.2 0 1 0 5 0 a2.5 3.2 0 1 0-5 0'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Fraunces;font-weight:650;src:url('fonts/face.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:500;src:url('fonts/script.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Manrope;font-weight:300 900;src:url('fonts/ui.woff2') format('woff2');font-display:swap}
+:root{color-scheme:dark;--cream:#fff8e9;--ink:#152629;--gold:#ffcd79;--side:clamp(23px,5.4vw,112px);--edge:clamp(22px,4.7vh,62px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden],.defs{display:none!important}
+html,body{height:100%;margin:0;overscroll-behavior:none;overflow:hidden;background:var(--ink);color:var(--cream)}
+body{font:600 16px/1.5 Manrope,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#view,#shade,#flash{position:fixed;inset:0;width:100%;height:100%}
+#view{display:block;cursor:grab;outline:0;touch-action:none}
+#view:active{cursor:grabbing}
+#shade,#flash{pointer-events:none}
+#shade{background:linear-gradient(180deg,rgba(8,18,23,.24),transparent 17%,transparent 84%,rgba(13,16,24,.25))}
+.welcome #shade{background:linear-gradient(90deg,rgba(10,24,28,.89),rgba(12,21,28,.64) 28%,rgba(12,21,28,.07) 66%,transparent),linear-gradient(180deg,rgba(10,25,29,.28),transparent 26%,transparent 76%,rgba(9,24,23,.38))}
+.loading #shade{background:radial-gradient(ellipse at 85% 50%,#304e4a,#132527 78%)}
+#flash{opacity:0;background:#ffe5b8}
+#flash.shine{animation:light .48s ease-out}
+@keyframes light{0%{opacity:.35}100%{opacity:0}}
+header,#foot{position:absolute;left:var(--side);right:var(--side);display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+header{top:max(var(--edge),env(safe-area-inset-top));z-index:3}
+#foot{bottom:max(var(--edge),env(safe-area-inset-bottom))}
+nav,#brand,#tools,#where,.menuButtons,#introActions,#score{display:flex;align-items:center;gap:10px}
+nav,#tools,#introActions{pointer-events:auto}
+#brand{gap:16px;text-transform:uppercase;letter-spacing:.21em;font-size:clamp(10px,1vw,12px);font-weight:800;text-shadow:0 1px 5px #1f222a70}
+#brand svg{color:var(--gold);width:29px;height:29px;transform:rotate(-13deg)}
+svg{display:block;stroke-width:1.75;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px;flex-shrink:0}
+button,.glass{display:inline-flex;justify-content:center;align-items:center;gap:10px;height:45px;padding:0 18px;font:inherit;font-size:14px;font-weight:770;border-radius:100px;border:0;color:inherit;white-space:nowrap;line-height:1.15}
+button{cursor:pointer;touch-action:manipulation;transition:background .15s,transform .15s;pointer-events:auto}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+button:disabled{opacity:.48;cursor:wait}
+.glass{background:rgba(15,29,30,.66);border:1px solid #fff8df44;box-shadow:0 2px 6px #09111c14;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.round{padding:0;width:45px}
+#intro{position:absolute;top:50%;left:var(--side);transform:translateY(-49%);display:flex;flex-direction:column;align-items:flex-start;max-width:min(47vw,650px);pointer-events:none}
+h1,h2,p{margin:0}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:650}
+h1{font-size:clamp(70px,min(10.3vw,16vh),190px);line-height:.96;letter-spacing:-.062em;margin-left:-.04em;text-shadow:0 3px 24px #12182625}
+h1 em{font-weight:500;letter-spacing:-.055em;font-style:italic;color:var(--gold)}
+#intro p{font-size:clamp(16px,1.42vw,23px);line-height:1.62;font-weight:560;width:min(34vw,21em);text-wrap:balance;margin:clamp(22px,4vh,46px) 0;color:#fffbf0;text-shadow:0 2px 9px #1119}
+#introActions{gap:clamp(11px,1.45vw,26px)}
+.primary{color:#20292a;background:var(--gold);height:60px;padding:0 29px;font-size:17px;font-weight:820;box-shadow:0 6px 24px #170f0b22}
+.primary svg{width:24px;height:24px;transform:rotate(-12deg)}
+.textAction,.secondary{background:transparent}
+.textAction{gap:9px;font-size:15px;text-shadow:0 2px 8px #1119;padding:0 12px}
+.textAction svg{border:1.7px solid currentColor;width:23px;height:23px;border-radius:50%;padding:2px;stroke-width:2.4}
+#where{font-size:14px;font-weight:700;text-shadow:0 1px 5px #000b}
+#where svg{width:18px;height:18px;color:var(--gold);stroke-width:2}
+#loading{width:240px;display:none}
+#loading>div{height:4px;background:#ffffff30;overflow:hidden;border-radius:5px;margin-bottom:12px}
+#loading i{display:block;height:100%;background:var(--gold);width:14%;transition:width .3s ease}
+#loading span{font-size:14px}
+.loading #loading{display:block}
+.loading #introActions,.loading header nav,.loading #foot,.loading #view,.welcome .playOnly,body:not(.welcome) #intro,body:not(.welcome) #brand{display:none!important}
+#score{font-size:16px;gap:7px;padding:0 16px 0 11px}
+#score svg{width:29px;height:29px;margin-right:3px}
+#score span{opacity:.78}
+body:not(.welcome){--side:clamp(16px,2.4vw,42px);--edge:clamp(16px,3.8vh,38px)}
+body:not(.welcome) #where{padding:9px 14px;border-radius:100px;background:#0d151c9e;font-size:13px;font-weight:650}
+#guide{position:absolute;top:var(--edge);left:50%;transform:translateX(-50%);pointer-events:none;font-size:14px}
+#pointer{color:var(--gold);width:19px;height:19px}
+#hint{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:.56em;padding:9px 17px;border-radius:24px;background:#0c1a20a1;transition:opacity 1s}
+#hint.faded{opacity:0}
+kbd{font:750 .87em Manrope,system-ui,sans-serif;border:1px solid #ffffff80;border-bottom-width:2px;background:#ffffff14;border-radius:6px;padding:.18em .55em}
+#notice{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);max-width:90%;padding:12px 20px;color:var(--ink);background:var(--cream);font-weight:780;box-shadow:0 3px 18px #13171c26;border-radius:26px;pointer-events:none;text-align:center;text-wrap:balance;animation:notify .32s ease-out}
+@keyframes notify{0%{opacity:0;bottom:13%}100%{opacity:1;bottom:15%}}
+dialog{background:var(--cream);color:var(--ink);border:none;border-radius:26px;padding:0;max-width:min(465px,94vw);max-height:92dvh;box-shadow:0 18px 50px #06141a4d;overscroll-behavior:contain;touch-action:pan-y}
+dialog::backdrop{background:#0b1c22aa;backdrop-filter:blur(8px)}
+.inner{padding:34px 32px 28px}
+#close{position:absolute;right:13px;top:13px;background:transparent;font-size:28px;font-weight:400}
+#award{width:64px;height:64px;display:none}
+.won #award{display:block;margin-bottom:12px}
+h2{font-size:40px;line-height:1.12;letter-spacing:-.04em;margin-bottom:14px}
+#explain,.touchInfo{font-size:15px;color:#4a5551;line-height:1.6;font-weight:550}
+#keys{margin-top:22px}
+#keys p{padding:10px 0;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #23413323;font-size:14px}
+dialog kbd{background:#f4ebdc;border-color:#263e4033}
+.menuButtons{margin-top:22px;gap:12px}
+.menuButtons button{height:48px;font-size:14px;padding:0 17px}
+.secondary{background:#1327280d}
+dialog button:focus-visible{outline-color:#88442d}
+#pad,#hop,.touchInfo,.won #keys,.won .touchInfo{display:none}
+@media (hover:hover){
+  .glass:is(button):hover{background:#142828dc}
+  .primary:enabled:hover{background:#ffdf9c;transform:translateY(-2px)}
+  .textAction:hover{background:#ffffff18}
+  .secondary:hover,#close:hover{background:#182f3017}
+}
+@media (max-width:980px){
+  #hint{display:none}
+  #intro{max-width:55vw}
+  .primary{padding:0 22px;font-size:16px;height:54px}
+  .textAction{font-size:14px}
+}
+@media (max-width:760px),(max-height:540px){
+  header nav,#tools{gap:7px}
+  #brand{font-size:9px;letter-spacing:.16em;gap:9px}
+  #brand svg{width:22px;height:22px}
+  .round,.glass{height:39px;font-size:13px}
+  .round{width:39px}
+  #light{width:39px;padding:0}
+  #light span{display:none}
+  #intro{max-width:61vw}
+  #intro p{width:42vw;font-size:14px;margin:17px 0}
+  #introActions{gap:5px}
+  #guide{top:calc(var(--edge) + 52px);height:36px;font-size:12px}
+  .primary{height:46px;font-size:14px;padding:0 18px}
+  #where{font-size:12px}
+  h1{font-size:min(12vw,15vh)}
+  .textAction{padding:0 10px;font-size:13px}
+  .inner{padding:27px 22px}
+  h2{font-size:32px}
+  #keys p{font-size:13px}
+  .menuButtons{flex-wrap:wrap}
+}
+@media (max-aspect-ratio:4/5){
+  #intro{top:auto;bottom:calc(6vh + env(safe-area-inset-bottom));transform:none;max-width:100%;right:var(--side)}
+  h1{font-size:clamp(46px,min(12vw,7.4vh),94px);line-height:1}
+  h1 br{display:none}
+  h1 em{margin-left:.22em}
+  #intro p{width:100%;max-width:25em;font-size:clamp(14px,1.8vh,19px);margin:14px 0 22px}
+  .welcome #shade{background:linear-gradient(0deg,#0b1a20fa 0%,#102028b0 29%,transparent 59%,#0b172450 100%)}
+  .welcome #foot{display:none}
+  #brand{max-width:40vw}
+  body:not(.welcome) #where{display:none}
+  #tools{margin:0 auto}
+  #notice{bottom:29%;font-size:14px}
+  #hint{display:none}
+  .textAction{gap:6px}
+}
+@media (max-width:360px){#how svg{display:none}.textAction{padding:0 6px}.primary{padding:0 14px;font-size:13px}}
+@media (max-height:480px) and (orientation:landscape){
+ .welcome{--edge:12px}
+ #intro{top:51%}
+ #intro p{line-height:1.35;margin:11px 0 16px;width:48vw;font-size:13px}
+ .welcome #foot,#hint{display:none}
+ .primary{height:42px}
+ #guide{top:var(--edge)}
+}
+@media (pointer:coarse){
+ #pad,#hop{display:grid;place-items:center;position:absolute;bottom:max(72px,13vh);border:1px solid #fffc;touch-action:none;background:#172a2c54;border-radius:50%}
+ #pad{width:116px;height:116px;left:6vw}
+ #stick{width:49px;height:49px;border:1px solid white;background:#fcf4dccc;border-radius:50%;box-shadow:0 3px 8px #0004}
+ #hop{width:62px;height:62px;right:6vw}
+ #hop svg{width:29px;height:29px}
+ #hint,#keys{display:none}
+ .touchInfo{display:block;margin-top:12px}
+ #notice{bottom:29%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* The first chapter. Keep interactive prompts clear of the paws and controls. */
+#mission{display:flex;align-items:center;gap:14px;margin-top:clamp(22px,3.8vh,44px)}
+#mission small{font-size:11px;letter-spacing:.11em;font-weight:840;text-transform:uppercase;white-space:nowrap;padding:6px 11px;color:#ffda90;border:1px solid #ffcd7988;border-radius:8px;background:#1a22254a}
+#mission strong{font:600 clamp(21px,1.98vw,34px)/1.16 Fraunces,Georgia,serif;letter-spacing:-.034em}
+#intro>p{margin:15px 0 clamp(22px,3.25vh,42px);width:min(37vw,22em);line-height:1.55}
+.welcome #intro h1{font-size:clamp(60px,min(9.8vw,14.7vh),186px)}
+:is(#free,#second) svg{border:0;padding:0;width:28px;height:28px}
+#how svg{border:1.6px solid currentColor;border-radius:50%;padding:2px;display:block}
+body:not(.welcome) #how{display:none}
+#quality{position:relative;padding:0;gap:0;pointer-events:auto}
+#quality svg{position:absolute;right:11px;pointer-events:none;width:15px;height:15px}
+#resolution{height:100%;border:0;border-radius:32px;background:transparent;font:inherit;color:inherit;padding:0 28px 0 15px;cursor:pointer;appearance:none;-webkit-appearance:none;text-align:center}
+#resolution option{background:#192d2e;color:#ffeeda}
+#homeBtn{display:block;color:#264645;height:auto;background:none;font-size:13px;font-weight:690;padding:13px 10px 0;margin:6px auto 0;text-decoration:underline;text-underline-offset:4px}
+#objective{position:absolute;left:var(--side);top:calc(var(--edge) + 56px);pointer-events:none;font-size:14px;padding:0 16px;height:38px;max-width:48vw;text-align:center;line-height:1.2}
+#reply,#hic{position:absolute;pointer-events:none;color:#203035;background:#fff8e9;box-shadow:0 7px 25px #0e161d3b;left:50%;transform:translate(-50%,0);text-align:center;text-wrap:balance}
+#reply{bottom:15%;border-radius:18px;padding:14px 22px;max-width:min(91vw,580px);font-size:16px;font-weight:710;line-height:1.4;width:max-content}
+#hic{font:800 italic clamp(20px,2.1vw,36px)/1 Fraunces,Georgia,serif;transform:translate(-50%,-100%) rotate(-9deg);padding:9px 18px;border-radius:52% 47% 55% 45%;white-space:nowrap;border:2px solid #253229}
+#hic:after{position:absolute;bottom:-6px;left:38%;content:"";width:13px;height:13px;transform:skewX(20deg) rotate(45deg);background:#fff8e9;border-right:2px solid #253229;border-bottom:2px solid #253229}
+#hic.loud{font-size:clamp(26px,4vw,85px);color:#bf481e;left:38%!important}
+#bark{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);cursor:pointer;max-width:95vw;overflow:hidden;touch-action:none;box-shadow:0 5px 25px #15191455}
+#bark span,#bark kbd{position:relative}
+#bark kbd{border:1px solid #29312788;background:#fff6;font-size:16px;display:grid;place-items:center;width:30px;height:30px}
+#power{position:absolute;inset:0;background:#80e1ac;transform-origin:left center;transform:scaleX(0)}
+#journey{position:fixed;inset:0;display:none;background:radial-gradient(ellipse at 60% 40%,#23413d,#101c22);z-index:10;align-items:center;justify-content:center;flex-direction:column;gap:20px;font-size:18px}
+#journey svg{width:46px;height:46px;color:var(--gold);animation:pat 1s infinite alternate}
+@keyframes pat{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-15px) rotate(16deg)}}
+.transition #journey{display:flex}
+.encounter #hint,.encounter #tools,.encounter #where,.encounter #guide,.encounter #pad,.encounter #hop,.encounter #objective,.encounter #notice{display:none!important}
+.encounter #reply{bottom:calc(6% + 84px)}
+#reply:not([hidden])~#notice{display:none}
+@media (min-aspect-ratio:4/5) and (max-width:1000px){
+  #mission{gap:9px}
+  #mission strong{font-size:clamp(16px,2.45vw,24px)}
+  #mission small{font-size:10px;padding:5px 7px}
+  #intro>p{width:39vw;font-size:clamp(13px,1.9vw,17px)}
+  #introActions{gap:8px}
+}
+@media(max-width:980px){
+  #hint{display:none}
+  #guide{top:calc(var(--edge) + 53px);left:auto;right:var(--side);transform:none}
+  #brand{gap:9px;letter-spacing:.12em}
+  #objective{font-size:13px;top:calc(var(--edge) + 53px);height:40px;padding:0 13px}
+}
+@media(max-width:790px){
+ nav{gap:7px}
+ #quality svg{right:7px;width:13px}
+ #resolution{padding:0 21px 0 10px;font-size:12px}
+ #brand{max-width:24vw}
+ #mission{gap:8px;margin-top:11px}
+ #mission small{padding:4px 7px;font-size:9px}
+ #mission strong{font-size:18px}
+ #reply{font-size:14px;padding:10px 14px;max-width:92vw}
+}
+@media(max-aspect-ratio:4/5){
+ .welcome #intro h1{font-size:clamp(38px,min(12vw,7.1vh),94px)}
+ #intro>p{font-size:clamp(14px,1.74vh,18px);width:100%;margin:12px 0 18px;line-height:1.4}
+ #intro{bottom:max(4vh,env(safe-area-inset-bottom))}
+ .welcome #shade{background:linear-gradient(0deg,#0b1a20fa 0%,#102028b0 30%,transparent 56%,#0b172450 100%)}
+ #introActions{gap:7px}
+ #mission strong{font-size:clamp(17px,2.4vh,24px)}
+ #brand{font-size:0;gap:0}
+ #brand svg{width:24px}
+ #reply{bottom:29%}
+ #objective{max-width:58vw}
+ :is(#free,#second){gap:4px}
+}
+@media(max-width:560px){
+ nav{gap:5px}
+ nav .round,#quality,#light{height:36px;font-size:12px}
+ nav .round{width:36px}
+ #light{padding:0;width:36px}
+ nav svg{width:18px;height:18px}
+ #light span{display:none}
+ #score{height:36px;font-size:13px;gap:4px;padding:0 9px}
+ #score svg{width:22px}
+ #guide,#objective{top:calc(var(--edge) + 43px);height:35px;font-size:12px}
+ #guide{gap:4px;padding:0 10px}
+ #guide svg{height:17px;width:17px}
+ .primary{padding:0 16px;font-size:14px}
+ :is(#free,#second){padding:0 4px;font-size:13px}
+ #mission strong{font-size:18px}
+ :is(#free,#second) svg{width:22px;height:22px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #intro>p{margin:8px 0 13px;width:43vw;font-size:13px;line-height:1.33}
+ .welcome #intro h1{font-size:12vh}
+ #mission{margin-top:11px}
+ #mission strong{font-size:17px}
+ #mission small{font-size:9px;padding:3px 6px}
+ #introActions button{height:39px;font-size:13px;padding:0 13px}
+ :is(#free,#second) svg{display:none}
+ .welcome #foot{display:none}
+ .welcome #brand{font-size:0}
+ .encounter #reply{bottom:calc(6% + 52px)}
+ #reply{font-size:13px}
+}
+@media(max-height:680px) and (max-aspect-ratio:4/5){
+ #intro>p{font-size:13px;margin:6px 0 11px}
+ #mission{margin-top:6px}
+ #intro h1{font-size:36px!important}
+ #mission strong{font-size:16px}
+ #introActions button{font-size:12px;padding:0 10px;height:40px}
+}
+@media(pointer:coarse){#bark kbd{display:none}#reply{bottom:27%}}
+
+
+#audioPanel{position:relative;display:flex}
+#volumePanel{position:absolute;top:calc(100% + 10px);right:-25px;z-index:5;height:44px;font-size:12px;padding:0 16px}
+#volume{width:114px;accent-color:var(--gold);cursor:pointer}
+
+/* Walking tour */
+.loading :is(#free,#second),body:not(.visiting) .visitOnly,.visiting :is(#score,#guide,#hint,#objective),.noUI :is(header,#foot,#shade,#pad,#hop,#notice,#hic,#reply){display:none!important}
+#visit{background:#0d1d21a1;border:1px solid #fff4;min-height:44px;padding-inline:18px}
+#visit svg{width:24px;height:24px;border:0;padding:0;color:var(--gold);stroke-width:1.75}
+#visit:hover{background:#132928}
+:is(#free,#second){margin:clamp(7px,1.8vh,22px) 0 0 -7px;font-size:14px;gap:7px;height:36px}
+:is(#free,#second) svg{height:24px;width:24px}
+#points{color:var(--gold)}
+#atlas{max-width:min(660px,94vw);width:100%;text-align:left}
+#atlas .inner{padding:30px}
+#atlas h2{font-size:clamp(29px,4vw,36px);line-height:1.1;margin-bottom:12px}
+#atlas p{font-size:14px;line-height:1.45;color:#505955}
+#atlasClose{position:absolute;right:13px;top:14px;background:transparent;font-size:28px}
+#neighbourhoods{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#neighbourhoods h3{margin:22px 0 10px 6px;font-size:13px;color:#865627;letter-spacing:.015em}
+#neighbourhoods button{width:100%;justify-content:flex-start;padding:0 12px;border-radius:12px;font-size:14px;font-weight:700;background:#2033330a;margin:2px 0;height:43px;white-space:normal;text-align:left}
+#neighbourhoods button:hover,#atlasClose:hover{background:#ffe3a9}
+#neighbourhoods svg{width:19px;height:19px}
+#tools button.active,#bench.close{background:#ffcf80;color:#142727}
+.visiting #tools button{background-color:#0d2021bb}
+.visiting #tools :is(.active,#bench.close){background-color:#ffcf80}
+@media (max-width:980px){
+ #visit{padding-inline:13px;font-size:14px;gap:5px}
+ #visit svg{height:21px;width:21px}
+}
+@media (max-width:720px),(max-aspect-ratio:4/5){
+ #bench span,.visiting #where{display:none!important}
+ #bench{width:39px;padding:0}
+ #points{padding:0 12px;font-size:13px}
+ .visiting #tools{margin:0 auto}
+ #visit{min-height:37px;font-size:13px;padding:0 10px}
+ :is(#free,#second){font-size:13px}
+ #atlas .inner{padding:22px}
+ #neighbourhoods{grid-template-columns:1fr;gap:0}
+ #neighbourhoods button{height:39px}
+}
+@media(max-width:570px){
+ .visiting header{gap:4px}
+ #points span,.visiting #fullscreen{display:none}
+ #points,#bench{width:36px;padding:0}
+ #visit svg{height:18px;width:18px}
+ #visit{font-size:12px}
+ #introActions{gap:9px}
+}
+@media(max-height:710px) and (max-aspect-ratio:4/5){
+ :is(#free,#second){margin-top:3px;height:26px;font-size:12px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ :is(#free,#second){margin-top:4px;height:26px;padding-left:9px;font-size:12px}
+ #introActions #visit{min-height:32px;padding:0 10px}
+}
+.visiting #notice{top:calc(var(--edge) + 60px);bottom:auto;pointer-events:none}
+@media(max-width:720px){.visiting #notice{top:calc(max(14px,env(safe-area-inset-top)) + 55px)}}
+.visiting #notice{animation:none;width:max-content}
+#meter{font-size:12px;color:#536366;text-align:center;margin:15px 0 -7px;font-variant-numeric:tabular-nums}
+#atlas{max-width:min(804px,94vw)}
+#neighbourhoods button::before{flex:none;display:block;width:72px;height:45px;border-radius:8px;background-size:300% 400%;box-shadow:0 1px 5px #34251927}
+#neighbourhoods button{height:55px;gap:14px;padding-left:5px;line-height:1.32}
+@media (max-width:800px){#neighbourhoods button{font-size:13px;gap:11px}}
+@media (max-width:720px),(max-aspect-ratio:4/5){
+ #atlas{max-width:min(420px,94vw)}
+ #atlas .inner{padding:18px}
+ #atlas p{font-size:13px}
+ #neighbourhoods button{height:43px;margin:1.5px 0}
+ #neighbourhoods button::before{width:56px;height:35px}
+ #neighbourhoods h3{margin:14px 0 6px}
+}
+
+#neighbourhoods button::before{background-image:url('vues.webp')}#neighbourhoods [data-spot="0"]::before{background-position:0% 0.0%}#neighbourhoods [data-spot="1"]::before{background-position:50% 0.0%}#neighbourhoods [data-spot="2"]::before{background-position:100% 0.0%}#neighbourhoods [data-spot="3"]::before{background-position:0% 33.333333333333336%}#neighbourhoods [data-spot="4"]::before{background-position:50% 33.333333333333336%}#neighbourhoods [data-spot="5"]::before{background-position:100% 33.333333333333336%}#neighbourhoods [data-spot="6"]::before{background-position:0% 66.66666666666667%}#neighbourhoods [data-spot="7"]::before{background-position:50% 66.66666666666667%}#neighbourhoods [data-spot="8"]::before{background-position:100% 66.66666666666667%}#neighbourhoods [data-spot="9"]::before{background-position:0% 100.0%}#neighbourhoods [data-spot="10"]::before{background-position:50% 100.0%}#neighbourhoods [data-spot="11"]::before{background-position:100% 100.0%}#neighbourhoods button svg{display:none}#neighbourhoods button::before{content:""}
+/* Mission 2 · second text action beside the medal hunt */
+#more{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;pointer-events:auto}</style>
+</head>
+<body class="welcome loading">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="paw" viewBox="0 0 32 32"><g fill="currentColor" stroke="none"><ellipse cx="11.5" cy="7" rx="3.25" ry="4.65" transform="rotate(-12 11 7)"/><ellipse cx="20.5" cy="7" rx="3.25" ry="4.65" transform="rotate(12 21 7)"/><ellipse cx="5" cy="14" rx="3" ry="4.15" transform="rotate(-25 5 14)"/><ellipse cx="27" cy="14" rx="3" ry="4.15" transform="rotate(25 27 14)"/><path d="M7.5 21c3-4 5-7.5 8.5-7.5S21.5 17 24.5 21c3.4 4.6-.5 9.5-5.3 7.7a9.7 9.7 0 0 0-6.4 0C8 30.5 4.1 25.6 7.5 21Z"/></g></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.7c-2.2 1.4-2.6 2-2.6 3.3m0 4h.1"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="3.6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></symbol>
+<symbol id="sunset" viewBox="0 0 24 24"><path d="M2 17h20M6 21h12m-12-8a6 6 0 0 1 12 0M12 2v2M3 6l2 2m14 0 2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14A8.8 8.8 0 0 1 10 3C3 4.6.7 14.4 6.7 19S19 20 20.5 14Z"/><path d="M17 3v6m-3-3h6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M4.5 10a7.5 7.5 0 1 1 15 0c0 4.7-5.2 9-7.5 11.7C9.7 19 4.5 14.7 4.5 10Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 1v11H2V8q0-1 1-1Z"/><circle cx="12" cy="12.5" r="4"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-3 6-6 3 3-6z"/></symbol>
+<symbol id="sofa" viewBox="0 0 24 24"><path d="M4 13V5h16v8M4 9h16M2 13h20v3H2zM5 16v4m14-4v4"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1.5 12q10.5-15 21 0-10.5 15-21 0Z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+<symbol id="frame" viewBox="0 0 24 24"><path d="M2 19V5h20v14zM3 18l6-6 4 4 3-3 5 5"/><circle cx="15.5" cy="9" r="1.25"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="m5 11 7-7 7 7m-7-7v12m-7 5h14"/></symbol>
+<symbol id="plum" viewBox="0 0 32 32"><g stroke="none"><path d="M17 11Q16 4 22 2" fill="none" stroke="#fdcd82" stroke-width="2.4"/><path d="M17 8Q3 10 5 1Q16 0 17 8" fill="#94d87c"/><ellipse cx="16" cy="19" rx="10.4" ry="11.5" fill="#f69736"/><ellipse cx="14" cy="17" rx="8.3" ry="9.4" fill="#ffd353"/><ellipse cx="11" cy="14" rx="2" ry="3" fill="#fff5c3" transform="rotate(32 11 14)"/></g></symbol>
+<symbol id="medal" viewBox="0 0 32 32"><path d="m6 2 6 11h8l6-11h-7l-3 6-3-6z" fill="#de8653" stroke="none"/><circle cx="16" cy="20" r="10" fill="#f3a547" stroke="#ffd889" stroke-width="2"/><use href="#paw" x="9.5" y="13.5" width="13" height="13" color="#624025"/></symbol>
+<symbol id="rosette" viewBox="0 0 32 32"><g stroke="none"><path d="M11 18l-4 12 4-2 2 3 2-11zM21 18l4 12-4-2-2 3-2-11z" fill="#1f2c5c"/><path d="M14.5 19l1.5 11 1.5-11z" fill="#b9d2df"/><circle cx="16" cy="12" r="10.5" fill="#1f2c5c"/><circle cx="16" cy="12" r="8" fill="#ff9838"/><circle cx="16" cy="12" r="5.4" fill="#fbfaf6"/><path d="M13.6 13.4a2.4 2 0 0 1 4.8 0q0 1.6-2.4 1.6t-2.4-1.6M12.6 10.6a.9 1.1 0 1 0 0 .1M14.9 9.4a.9 1.1 0 1 0 0 .1M17.1 9.4a.9 1.1 0 1 0 0 .1M19.4 10.6a.9 1.1 0 1 0 0 .1" fill="#1f2c5c"/></g></symbol>
+</defs></svg>
+<canvas id="view" aria-label="Balade 3D avec Marlow à Metz" tabindex="0"></canvas>
+<div id="shade"></div>
+<header>
+  <div id="brand"><svg><use href="#paw"/></svg><span>Une balade à quatre pattes</span></div>
+  <div id="score" class="glass playOnly"><svg><use href="#medal"/></svg><b id="found">0</b><span>/ 6</span></div>
+  <button id="points" class="glass visitOnly" title="Points de vue (P)" aria-label="Points de vue"><svg><use href="#compass"/></svg><span>Points de vue</span></button>
+  <nav aria-label="Options">
+    <label id="quality" class="glass" title="Définition de l’image"><select id="resolution" aria-label="Définition de l’image"><option value="auto" selected>Auto</option><option value="eco">Éco</option><option value="hd">HD+</option></select><svg><use href="#chevron"/></svg></label>
+    <button id="light" title="Changer l’heure (T)" aria-label="Changer l’heure" class="glass"><svg><use href="#sun"/></svg><span>Jour</span></button>
+    <div id="audioPanel">
+      <button id="sound" class="round glass" title="Activer le son (M)" aria-label="Activer le son" aria-pressed="false"><svg><use href="#quiet"/></svg></button>
+      <label id="volumePanel" class="glass" hidden><span>Volume</span><input id="volume" aria-label="Volume du jeu" type="range" min="0" max="100" value="48"></label>
+    </div>
+    <button id="fullscreen" class="round glass" title="Plein écran" aria-label="Plein écran"><svg><use href="#expand"/></svg></button>
+    <button id="how" class="round glass" title="Commandes" aria-label="Commandes"><svg><use href="#help"/></svg></button>
+    <button id="pauseBtn" class="round glass playOnly" aria-label="Pause et commandes" title="Pause et commandes (Échap)"><svg><use href="#pause"/></svg></button>
+  </nav>
+</header>
+<main id="intro">
+  <h1>Marlow<br><em>à Metz</em></h1>
+  <div id="mission"><small>Mission 1</small><strong>Le hoquet du Graoully</strong></div>
+  <p>Le dragon de Metz a avalé une tarte aux mirabelles. Avec le moule. À toi de lui faire peur !</p>
+  <div id="introActions">
+    <button class="primary" id="start" disabled><svg><use href="#paw"/></svg><span>Préparation…</span></button>
+    <button class="textAction" id="visit"><svg><use href="#compass"/></svg>Explorer Metz</button>
+  </div>
+  <div id="more">
+    <button class="textAction" id="second"><svg><use href="#rosette"/></svg>Mission 2 · Ambassadog</button>
+    <button class="textAction" id="free"><svg><use href="#medal"/></svg>Chasse aux médailles</button>
+  </div>
+  <div id="loading" role="status"><div><i></i></div><span>En chemin pour Metz…</span></div>
+  <p id="failure" hidden></p>
+  <noscript>Active JavaScript pour jouer à cette balade.</noscript>
+</main>
+<footer id="foot">
+  <div id="where"><svg><use href="#pin"/></svg><span>Place d’Armes</span></div>
+  <div class="playOnly" id="hint"><kbd>ZQSD</kbd> ou flèches <span>·</span> <kbd>Maj</kbd> courir <span>·</span> <kbd>Espace</kbd> sauter</div>
+  <div id="tools" class="playOnly">
+    <button id="bench" class="glass visitOnly" title="S’asseoir sur le banc le plus proche (B)" aria-label="S’asseoir sur le banc le plus proche"><svg><use href="#sofa"/></svg><span>Banc</span></button>
+    <button id="eyes" class="glass round visitOnly" title="Vue à hauteur des yeux (V)" aria-label="Vue à hauteur des yeux"><svg><use href="#eye"/></svg></button>
+    <button id="clean" class="glass round visitOnly" title="Masquer les commandes (G)" aria-label="Masquer les commandes"><svg><use href="#frame"/></svg></button>
+    <button id="warp" class="glass" title="Changer de lieu (I)"><svg><use href="#pin"/></svg><span>La nef</span></button>
+    <button id="portrait" class="glass round" title="Voir Marlow de face (F)" aria-label="Voir Marlow de face"><svg><use href="#camera"/></svg></button>
+  </div>
+</footer>
+<div id="guide" class="glass playOnly"><svg id="pointer" viewBox="0 0 24 24"><path d="m12 2 8 19-8-4-8 4Z" fill="currentColor" stroke="none"/></svg><span></span></div>
+<div id="objective" class="glass" hidden></div>
+<div id="hic" hidden></div>
+<div id="reply" hidden role="status"></div>
+<button id="bark" class="primary" hidden><i id="power"></i><kbd>E</kbd><span>Aboyer</span></button>
+<div id="journey" role="status"><svg><use href="#paw"/></svg><span>Vers la cathédrale…</span></div>
+<div class="playOnly" id="pad"><div id="stick"></div></div>
+<button id="hop" class="round glass playOnly" aria-label="Sauter"><svg><use href="#jump"/></svg></button>
+<div id="notice" role="status" hidden></div>
+<div id="flash"></div>
+<dialog id="menu">
+  <div class="inner">
+    <button id="close" class="round" aria-label="Fermer">×</button>
+    <svg id="award"><use href="#medal"/></svg>
+    <h2>En pause</h2>
+    <p id="explain">Suis la flèche pour retrouver les médailles de Marlow. Tu peux aussi te promener librement.</p>
+    <div id="keys">
+      <p><b>Se déplacer</b><span><kbd>ZQSD</kbd> <kbd>WASD</kbd> ou flèches</span></p>
+      <p><b>Courir · Sauter</b><span><kbd>Maj</kbd> · <kbd>Espace</kbd></span></p>
+      <p><b>Aboyer</b><span><kbd>E</kbd> appui court ou long</span></p>
+      <p><b>Regarder · Zoomer</b><span>Glisser · Molette</span></p>
+      <p><b>Portrait · Suivre</b><span><kbd>F</kbd> · <kbd>C</kbd></span></p>
+      <p><b>Heure · Lieu</b><span><kbd>T</kbd> · <kbd>I</kbd></span></p>
+      <p class="visitOnly"><b>Points de vue · Banc</b><span><kbd>P</kbd> · <kbd>B</kbd></span></p>
+      <p class="visitOnly"><b>À hauteur des yeux · Sans interface</b><span><kbd>V</kbd> · <kbd>G</kbd></span></p>
+      <p><b>Revenir au départ</b><kbd>R</kbd></p>
+    </div>
+    <p class="touchInfo">Le cercle de gauche dirige Marlow. Pousse-le à fond pour courir. Glisse à droite pour orienter la caméra et touche la flèche pour sauter.</p>
+    <p id="meter" hidden></p>
+    <div class="menuButtons">
+      <button class="primary" id="back">Reprendre</button>
+      <button class="secondary" id="reset">Repartir du début</button>
+    </div>
+    <button id="homeBtn" hidden>Retour à l’accueil</button>
+    <a href="/licences.txt" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin:15px auto 0;color:#365652;font-size:12px;text-underline-offset:3px">Crédits et licences</a>
+  </div>
+</dialog>
+<dialog id="atlas" aria-labelledby="atlasTitle">
+  <div class="inner">
+    <button id="atlasClose" class="round" aria-label="Fermer">×</button>
+    <h2 id="atlasTitle">Points de vue</h2>
+    <p>Choisis un départ, puis glisse pour regarder autour de toi.</p>
+    <div id="neighbourhoods">
+      <section><h3>Place d’Armes</h3></section>
+      <section><h3>Cathédrale Saint-Étienne</h3></section>
+    </div>
+  </div>
+</dialog>
+
+<script src="jeu.js"></script>
+</body>
+</html>
