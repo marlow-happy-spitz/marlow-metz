@@ -263,6 +263,8 @@ body:not(.welcome) #how{display:none}
  #introActions button{font-size:12px;padding:0 10px;height:40px}
 }
 @media(pointer:coarse){#bark kbd{display:none}#reply{bottom:27%}}
+body.raining #bark{left:auto;right:max(16px,3vw);transform:none;bottom:max(96px,15%)}
+@media(pointer:coarse){body.raining #bark{bottom:max(150px,24%)}}
 
 
 #audioPanel{position:relative;display:flex}
@@ -391,6 +393,7 @@ body:not(.welcome) #how{display:none}
 <symbol id="sunset" viewBox="0 0 24 24"><path d="M2 17h20M6 21h12m-12-8a6 6 0 0 1 12 0M12 2v2M3 6l2 2m14 0 2-2"/></symbol>
 <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14A8.8 8.8 0 0 1 10 3C3 4.6.7 14.4 6.7 19S19 20 20.5 14Z"/><path d="M17 3v6m-3-3h6"/></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M4.5 10a7.5 7.5 0 1 1 15 0c0 4.7-5.2 9-7.5 11.7C9.7 19 4.5 14.7 4.5 10Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 2.5C9 7 5.5 10.6 5.5 14.6a6.5 6.5 0 0 0 13 0c0-4-3.5-7.6-6.5-12.1Z"/><path d="M9 15.2a3 3 0 0 0 2.6 2.8" stroke-linecap="round"/></symbol>
 <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 1v11H2V8q0-1 1-1Z"/><circle cx="12" cy="12.5" r="4"/></symbol>
 <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-3 6-6 3 3-6z"/></symbol>
 <symbol id="sofa" viewBox="0 0 24 24"><path d="M4 13V5h16v8M4 9h16M2 13h20v3H2zM5 16v4m14-4v4"/></symbol>
@@ -434,6 +437,7 @@ body:not(.welcome) #how{display:none}
     <button class="textAction" id="second"><svg><use href="#rosette"/></svg>Mission 2 · Ambassadog</button>
     <button class="textAction" id="third"><svg><use href="#camera"/></svg>Mission 3 · L’album photo</button>
     <button class="textAction" id="fourth"><svg><use href="#eye"/></svg>Mission 4 · Cache-cache</button>
+    <button class="textAction" id="fifth"><svg><use href="#drop"/></svg>Mission 5 · Jour de pluie</button>
     <button class="textAction" id="free"><svg><use href="#medal"/></svg>Chasse aux médailles</button>
   </div>
   <div id="loading" role="status"><div><i></i></div><span>En chemin pour Metz…</span></div>
@@ -514,6 +518,6 @@ body:not(.welcome) #how{display:none}
   </div>
 </dialog>
 
-<script src="jeu.js?v=9f97aac52d"></script>
+<script src="jeu.js?v=000aecb326"></script>
 </body>
 </html>
