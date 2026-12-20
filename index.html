@@ -270,7 +270,7 @@ body:not(.welcome) #how{display:none}
 #volume{width:114px;accent-color:var(--gold);cursor:pointer}
 
 /* Walking tour */
-.loading :is(#free,#second),body:not(.visiting) .visitOnly,.visiting :is(#score,#guide,#hint,#objective),.noUI :is(header,#foot,#shade,#pad,#hop,#notice,#hic,#reply){display:none!important}
+.loading :is(#free,#second,#third,#fourth),body:not(.visiting) .visitOnly,.visiting :is(#score,#guide,#hint,#objective),.noUI :is(header,#foot,#shade,#pad,#hop,#notice,#hic,#reply){display:none!important}
 #visit{background:#0d1d21a1;border:1px solid #fff4;min-height:44px;padding-inline:18px}
 #visit svg{width:24px;height:24px;border:0;padding:0;color:var(--gold);stroke-width:1.75}
 #visit:hover{background:#132928}
@@ -369,7 +369,15 @@ body:not(.welcome) #how{display:none}
  #shutterBar{bottom:calc(6% + 118px)}
 }
 .shooting #notice{top:calc(var(--edge) + 104px);bottom:auto}
-@media(max-width:720px){#shutterBar{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 214px)}}</style>
+@media(max-width:720px){#shutterBar{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 214px)}}
+/* Mission 4 · the scent gets warmer as Marlow nears a hidden friend. */
+#objective[data-heat]{transition:background .4s,color .4s}
+#objective[data-heat="0"]{background:#2f4a66;color:#e4f1ff}
+#objective[data-heat="1"]{background:#8a6a2c;color:#fff4dc}
+#objective[data-heat="2"]{background:#d9782b;color:#fff}
+#objective[data-heat="3"]{background:#d9412f;color:#fff;animation:hot .9s ease-in-out infinite alternate}
+#objective[data-heat="3"]{transform-origin:left center}
+@keyframes hot{to{transform:scale(1.06)}}</style>
 </head>
 <body class="welcome loading">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -425,6 +433,7 @@ body:not(.welcome) #how{display:none}
   <div id="more">
     <button class="textAction" id="second"><svg><use href="#rosette"/></svg>Mission 2 · Ambassadog</button>
     <button class="textAction" id="third"><svg><use href="#camera"/></svg>Mission 3 · L’album photo</button>
+    <button class="textAction" id="fourth"><svg><use href="#eye"/></svg>Mission 4 · Cache-cache</button>
     <button class="textAction" id="free"><svg><use href="#medal"/></svg>Chasse aux médailles</button>
   </div>
   <div id="loading" role="status"><div><i></i></div><span>En chemin pour Metz…</span></div>
@@ -505,6 +514,6 @@ body:not(.welcome) #how{display:none}
   </div>
 </dialog>
 
-<script src="jeu.js?v=457bc347a0"></script>
+<script src="jeu.js?v=bca4bf9bf9"></script>
 </body>
 </html>
