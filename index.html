@@ -343,7 +343,7 @@ body:not(.welcome) #how{display:none}
 /* Mission 2 · second text action beside the medal hunt */
 #more{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;pointer-events:auto}
 
-/* « Ozzy » keeps its name on phones so it is easy to spot. */
+/* « Arry » keeps its name on phones so it is easy to spot. */
 @media(max-width:560px){#callOzzy{height:36px;padding:0 10px 0 8px;gap:4px;font-size:12px}}
 
 /* Mission 3 · the photo album. */
@@ -400,7 +400,7 @@ body:not(.welcome) #how{display:none}
 <symbol id="jump" viewBox="0 0 24 24"><path d="m5 11 7-7 7 7m-7-7v12m-7 5h14"/></symbol>
 <symbol id="plum" viewBox="0 0 32 32"><g stroke="none"><path d="M17 11Q16 4 22 2" fill="none" stroke="#fdcd82" stroke-width="2.4"/><path d="M17 8Q3 10 5 1Q16 0 17 8" fill="#94d87c"/><ellipse cx="16" cy="19" rx="10.4" ry="11.5" fill="#f69736"/><ellipse cx="14" cy="17" rx="8.3" ry="9.4" fill="#ffd353"/><ellipse cx="11" cy="14" rx="2" ry="3" fill="#fff5c3" transform="rotate(32 11 14)"/></g></symbol>
 <symbol id="medal" viewBox="0 0 32 32"><path d="m6 2 6 11h8l6-11h-7l-3 6-3-6z" fill="#de8653" stroke="none"/><circle cx="16" cy="20" r="10" fill="#f3a547" stroke="#ffd889" stroke-width="2"/><use href="#paw" x="9.5" y="13.5" width="13" height="13" color="#624025"/></symbol>
-<symbol id="ozzy" viewBox="0 0 24 24"><path d="M7.2 6.5C4 6 2.3 9.5 2.6 14c.2 2.6 1.6 3.6 3.4 2.9M16.8 6.5c3.2-.5 4.9 3 4.6 7.5-.2 2.6-1.6 3.6-3.4 2.9M7 9.5C7 6.5 9.3 4.8 12 4.8s5 1.7 5 4.7v5c0 3.3-2.3 5.7-5 5.7s-5-2.4-5-5.7z"/><path d="M12 15.2v1.4m-1.4-2.3h2.8" /><circle cx="9.7" cy="11.2" r=".6" fill="currentColor"/><circle cx="14.3" cy="11.2" r=".6" fill="currentColor"/></symbol>
+<symbol id="ozzy" viewBox="0 0 24 24"><path d="M6.3 9.6 5.4 3.6l4.4 3M17.7 9.6l.9-6-4.4 3M12 6.4c-4 0-6.8 3-6.8 6.6 0 4.2 3.1 7.2 6.8 7.2s6.8-3 6.8-7.2c0-3.6-2.8-6.6-6.8-6.6z"/><path d="M12 15.6v1.3m-1.4-2.2h2.8"/><circle cx="9.6" cy="12" r=".6" fill="currentColor"/><circle cx="14.4" cy="12" r=".6" fill="currentColor"/></symbol>
 <symbol id="rosette" viewBox="0 0 32 32"><g stroke="none"><path d="M11 18l-4 12 4-2 2 3 2-11zM21 18l4 12-4-2-2 3-2-11z" fill="#1f2c5c"/><path d="M14.5 19l1.5 11 1.5-11z" fill="#b9d2df"/><circle cx="16" cy="12" r="10.5" fill="#1f2c5c"/><circle cx="16" cy="12" r="8" fill="#ff9838"/><circle cx="16" cy="12" r="5.4" fill="#fbfaf6"/><path d="M13.6 13.4a2.4 2 0 0 1 4.8 0q0 1.6-2.4 1.6t-2.4-1.6M12.6 10.6a.9 1.1 0 1 0 0 .1M14.9 9.4a.9 1.1 0 1 0 0 .1M17.1 9.4a.9 1.1 0 1 0 0 .1M19.4 10.6a.9 1.1 0 1 0 0 .1" fill="#1f2c5c"/></g></symbol>
 </defs></svg>
 <canvas id="view" aria-label="Balade 3D avec Marlow à Metz" tabindex="0"></canvas>
@@ -411,7 +411,7 @@ body:not(.welcome) #how{display:none}
   <button id="points" class="glass visitOnly" title="Points de vue (P)" aria-label="Points de vue"><svg><use href="#compass"/></svg><span>Points de vue</span></button>
   <nav aria-label="Options">
     <label id="quality" class="glass" title="Définition de l’image"><select id="resolution" aria-label="Définition de l’image"><option value="auto" selected>Auto</option><option value="eco">Éco</option><option value="hd">HD+</option></select><svg><use href="#chevron"/></svg></label>
-    <button id="callOzzy" class="glass" title="Appeler Ozzy (O)" aria-label="Appeler Ozzy, le copain de Marlow" hidden><svg><use href="#ozzy"/></svg><span>Ozzy</span></button>
+    <button id="callOzzy" class="glass" title="Appeler Arry (O)" aria-label="Appeler Arry, le copain de Marlow" hidden><svg><use href="#ozzy"/></svg><span>Arry</span></button>
     <button id="light" title="Changer l’heure (T)" aria-label="Changer l’heure" class="glass"><svg><use href="#sun"/></svg><span>Jour</span></button>
     <div id="audioPanel">
       <button id="sound" class="round glass" title="Activer le son (M)" aria-label="Activer le son" aria-pressed="false"><svg><use href="#quiet"/></svg></button>
@@ -514,6 +514,6 @@ body:not(.welcome) #how{display:none}
   </div>
 </dialog>
 
-<script src="jeu.js?v=bca4bf9bf9"></script>
+<script src="jeu.js?v=ef3406da68"></script>
 </body>
 </html>
